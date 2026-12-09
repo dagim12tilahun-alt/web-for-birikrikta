@@ -3,476 +3,870 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>miste · gentle persuasion</title>
+  <title>ብርቅርቅታ · Comic Love Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      font-family: 'Comic Neue', 'Noto Sans Ethiopic', cursive, system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background: linear-gradient(145deg, #f9f5ef 0%, #efe6dc 100%);
+      background-color: #fff8f0;
+      background-image: radial-gradient(#ffe5ec 2px, transparent 2px);
+      background-size: 20px 20px;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: system-ui, 'Segoe UI', 'SF Pro Text', -apple-system, 'Inter', sans-serif;
       padding: 1.5rem;
-      position: relative;
+      overflow-x: hidden;
+      animation: halftoneDrift 28s linear infinite;
     }
 
-    /* minimalistic card */
+    @keyframes halftoneDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+
     .card {
-      max-width: 720px;
+      max-width: 580px;
       width: 100%;
-      background: rgba(255, 253, 245, 0.98);
-      border-radius: 3rem;
-      box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.03);
-      padding: 2.2rem 2rem 2.5rem;
-      transition: all 0.2s ease;
-      backdrop-filter: blur(0px);
-      border: 1px solid #fff6ea;
+      background: #ffffff;
+      border: 3px solid #2b2b2b;
+      border-radius: 2rem;
+      box-shadow: 6px 6px 0px #2b2b2b;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: visible;
+      animation: cardPopIn 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) both;
     }
 
-    /* intro container with SUPER slow animations */
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.93) rotate(-1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
     .intro-container {
-      margin-bottom: 2rem;
       text-align: center;
     }
 
-    .intro-line {
-      font-size: 2rem;
-      font-weight: 480;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      color: #2c241a;
-      background: #fffcf5;
-      padding: 0.6rem 1.2rem;
-      border-radius: 2.5rem;
+    .hero-greeting {
       display: inline-block;
-      box-shadow: inset 0 1px 2px #00000004, 0 6px 12px rgba(0, 0, 0, 0.02);
+      background: #ffec40;
+      color: #2b2b2b;
+      padding: 0.38rem 1.2rem;
+      border: 2.5px solid #2b2b2b;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: 3px 3px 0px #2b2b2b;
+      margin-bottom: 1.15rem;
+      animation: badgeBob 3.2s ease-in-out infinite;
+      user-select: none;
     }
 
-    /* super slow fade-up animations for intro */
-    .line1 {
-      animation: gentleFadeUp 2.4s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    @keyframes badgeBob {
+      0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+      50% { transform: translateY(-4px) rotate(0.8deg); }
+    }
+
+    /* Question: initially completely invisible */
+    .intro-line {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #2b2b2b;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+      min-height: 4.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
       opacity: 0;
-      transform: translateY(22px);
-      margin-bottom: 0.85rem;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition:
+        opacity 1.25s ease,
+        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 1.25s;
     }
 
-    .line2 {
-      animation: gentleFadeUp 2.4s 1.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
-      opacity: 0;
-      transform: translateY(22px);
-      font-size: 1.8rem;
+    /* Elegant question appearance */
+    .intro-line.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+
+      transition:
+        opacity 1.25s ease,
+        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s;
     }
 
-    @keyframes gentleFadeUp {
-      0% { opacity: 0; transform: translateY(28px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    /* buttons + arrow layout — arrow sits BELOW the No button */
     .interaction-zone {
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
-      margin: 1.2rem 0 1.2rem;
-      /* initially hidden, revealed after intro animations */
-      opacity: 0;
-      transition: opacity 0.6s ease;
+      align-items: center;
+      margin-top: 1.5rem;
+      width: 100%;
     }
 
-    .interaction-zone.visible {
-      opacity: 1;
-    }
-
-    .button-group {
+    .button-stack {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1rem;
+      gap: 1.15rem;
       position: relative;
     }
 
-    .no-btn-wrapper {
-      display: flex;
-      justify-content: center;
+    .top-slot {
       width: 100%;
-    }
-
-    .yes-btn-wrapper {
       display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-
-    /* big arrow container — appears only when state = 3, BELOW No button and ABOVE Yes button */
-    .arrow-down-container {
-      display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
       width: 100%;
-      margin: 0.25rem 0;
-      animation: fadePulse 0.7s ease;
-    }
-
-    .big-down-arrow {
-      font-size: 3rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      animation: arrowBounce 1.3s infinite ease;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1));
-      letter-spacing: 0.1rem;
-      font-weight: 500;
-      background: rgba(255,245,235,0.5);
-      padding: 0.2rem 1rem;
-      border-radius: 60px;
-    }
-
-    @keyframes arrowBounce {
-      0% { transform: translateY(-4px); opacity: 0.8; }
-      50% { transform: translateY(8px); opacity: 1; }
-      100% { transform: translateY(-4px); opacity: 0.8; }
-    }
-
-    @keyframes fadePulse {
-      0% { opacity: 0; transform: scale(0.95);}
-      100% { opacity: 1; transform: scale(1);}
-    }
-
-    button {
-      border: none;
-      background: #ffffffea;
-      backdrop-filter: blur(2px);
-      padding: 0.85rem 1.6rem;
+      max-width: 320px;
+      padding: 1rem 1.5rem;
+      border: 3px solid #2b2b2b;
+      border-radius: 999px;
       font-size: 1.25rem;
-      font-weight: 520;
-      border-radius: 120px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.02);
-      color: #342a1f;
-      border: 0.5px solid #f0e2d0;
-      font-family: inherit;
-      min-width: 150px;
-    }
-
-    button:active {
-      transform: scale(0.97);
-      background: #fef7e8;
-    }
-
-    .yes-btn {
-      background: #fef0dd;
-      color: #3a2a1c;
-      border: 1px solid #ffe0b5;
-      font-weight: 560;
-      transition: all 0.2s ease-out;
-    }
-
-    .no-btn {
-      background: #f7ede2;
-      color: #4a3725;
-    }
-
-    /* hidden NO button (disappears after growth) */
-    .no-btn-hidden {
-      display: none !important;
-    }
-
-    /* original message area (now kept but not used for yes celebration) */
-    .message-area {
-      background: #fef9ef;
-      border-radius: 2rem;
-      padding: 0.9rem 1rem;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      font-size: 1.35rem;
-      font-weight: 480;
-      margin-top: 2rem;
-      color: #3f2e1d;
-      border: 1px solid #f5e5d3;
-      transition: all 0.2s;
-      min-height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      touch-action: manipulation;
+      user-select: none;
+      transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.2s ease;
     }
 
-    /* FULL-SCREEN OVERLAY for yes celebration */
-    .fullscreen-celebrate {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(255, 248, 235, 0.96);
-      backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
+    /* Buttons start invisible */
+    .btn-reveal {
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.5s ease, visibility 0s 0.5s;
-      font-family: inherit;
+      transform: translateY(13px) scale(0.97);
+      pointer-events: none;
+
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.8s;
     }
 
-    .fullscreen-celebrate.active {
+    /* Buttons appear smoothly */
+    .btn-reveal.is-visible {
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.5s ease, visibility 0s 0s;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s;
     }
 
-    .celebrate-content {
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px) scale(0.97);
+      box-shadow: 2px 2px 0px #2b2b2b;
+    }
+
+    .btn-no {
+      background: #fff8f0;
+      color: #2b2b2b;
+      box-shadow: 4px 4px 0px #2b2b2b;
+    }
+
+    @media (hover: hover) {
+      .btn-no:hover {
+        background: #fcece8;
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0px #2b2b2b;
+      }
+
+      .btn-yes:not(.is-growing):hover {
+        background: #ff405d;
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0px #2b2b2b;
+      }
+    }
+
+    .btn-yes {
+      background: #ff5b73;
+      color: #ffffff;
+      box-shadow: 4px 4px 0px #2b2b2b;
+      z-index: 1;
+      transform-origin: center top;
+    }
+
+    .btn-yes.is-growing {
+      animation: yesPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes yesPulse {
+      0%, 100% {
+        box-shadow: 4px 4px 0px #2b2b2b, 0 0 0 0 rgba(255, 91, 115, 0.42);
+      }
+      50% {
+        box-shadow: 5px 5px 0px #2b2b2b, 0 0 0 10px rgba(255, 91, 115, 0);
+      }
+    }
+
+    .comic-extension {
+      width: 100%;
+      max-width: 360px;
+      background: #fff3bf;
+      border: 3px solid #2b2b2b;
+      border-radius: 1.5rem;
+      box-shadow: 4px 4px 0px #2b2b2b;
+      padding: 1.05rem 1.25rem;
       text-align: center;
-      transform: scale(0.8);
-      transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2b2b2b;
+      position: relative;
+      margin-top: 0.75rem;
+      transform-origin: top center;
+      animation: bubblePopIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    .fullscreen-celebrate.active .celebrate-content {
-      transform: scale(1);
+    .comic-extension::before {
+      content: '';
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 13px 13px 13px;
+      border-style: solid;
+      border-color: transparent transparent #2b2b2b transparent;
     }
 
-    .celebrate-text {
-      font-size: 3.5rem;
-      font-weight: 580;
-      color: #3a2a1c;
-      background: rgba(255, 255, 245, 0.9);
-      padding: 1.5rem 2.5rem;
-      border-radius: 4rem;
-      box-shadow: 0 25px 40px rgba(0,0,0,0.2);
-      letter-spacing: -0.01em;
-      backdrop-filter: blur(4px);
-      border: 1px solid #ffefdb;
+    .comic-extension::after {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 10px 10px 10px;
+      border-style: solid;
+      border-color: transparent transparent #fff3bf transparent;
     }
 
-    .celebrate-text span {
-      display: inline-block;
-      animation: gentleWobble 0.5s ease infinite;
+    @keyframes bubblePopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.84);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    @keyframes gentleWobble {
+    .downward-hands {
+      display: block;
+      font-size: 1.8rem;
+      line-height: 1.2;
+      margin-top: 0.5rem;
+      animation: handsBounce 0.9s ease-in-out infinite;
+    }
+
+    @keyframes handsBounce {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(6px); }
+    }
+
+    .timed-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(255, 248, 240, 0.94);
+      background-image: radial-gradient(#ffe5ec 2px, transparent 2px);
+      background-size: 20px 20px;
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1.3rem;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .timed-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay-message-box {
+      background: #ffffff;
+      border: 3px solid #2b2b2b;
+      border-radius: 2rem;
+      box-shadow: 6px 6px 0px #2b2b2b;
+      padding: 1.85rem 2.25rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2b2b2b;
+      text-align: center;
+      max-width: 540px;
+      width: 100%;
+      animation: overlayCardPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes overlayCardPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .timer-badge {
+      background: #2b2b2b;
+      color: #fff8f0;
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 3px 3px 0px #ff5b73;
+    }
+
+    .timer-hourglass {
+      display: inline-block;
+      animation: hourglassSpin 1s ease-in-out infinite;
+    }
+
+    @keyframes hourglassSpin {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg); }
+      75% { transform: rotate(14deg); }
+    }
+
+    .progress-bar-track {
+      width: 220px;
+      height: 11px;
+      background: #ffffff;
+      border: 2.5px solid #2b2b2b;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 3px 3px 0px #2b2b2b;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: #ff5b73;
+      border-radius: 999px;
+      transform-origin: left center;
+    }
+
+    .progress-bar-fill.active-countdown {
+      animation: countdownShrink 3s linear forwards;
+    }
+
+    @keyframes countdownShrink {
+      0% { transform: scaleX(1); }
+      100% { transform: scaleX(0); }
+    }
+
+    .celebrate-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #ff5b73;
+      background-image: radial-gradient(#ff7a8e 2px, transparent 2px);
+      background-size: 20px 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+    }
+
+    .celebrate-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .floating-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -3rem;
+      font-size: 1.85rem;
+      opacity: 0;
+      animation: floatUp var(--dur, 4s) ease-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.75);
+      }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translateY(-108vh) translateX(var(--sway, 20px)) rotate(var(--rot, 24deg)) scale(1.15);
+      }
+    }
+
+    .celebrate-card {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border: 4px solid #2b2b2b;
+      padding: 2.5rem 2rem;
+      border-radius: 2rem;
+      box-shadow: 8px 8px 0px #2b2b2b;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: scale(0.84) translateY(20px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celebrate-overlay.active .celebrate-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .celebrate-message {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #2b2b2b;
+      line-height: 1.35;
+      animation: celebratePop 1.4s ease-in-out infinite;
+    }
+
+    @keyframes celebratePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
     @media (max-width: 600px) {
-      .celebrate-text {
-        font-size: 2.2rem;
-        padding: 1rem 1.8rem;
+      .card {
+        padding: 2rem 1.35rem;
+      }
+
+      .hero-greeting {
+        font-size: 1.2rem;
+      }
+
+      .intro-line {
+        font-size: 1.45rem;
+        min-height: 4.2rem;
+      }
+
+      .btn {
+        font-size: 1.12rem;
+        padding: 0.9rem 1.25rem;
+      }
+
+      .overlay-message-box {
+        font-size: 1.65rem;
+        padding: 1.5rem 1.25rem;
+      }
+
+      .celebrate-message {
+        font-size: 1.65rem;
       }
     }
   </style>
 </head>
+
 <body>
-<div class="card">
-  <!-- intro with two-stage super slow animation -->
-  <div class="intro-container">
-    <div class="intro-line line1">E miste</div>
-    <div class="intro-line line2">miste ነሻ ግን ?? 🤔</div>
-  </div>
 
-  <div class="interaction-zone" id="interactionZone">
-    <div class="button-group" id="buttonGroup">
-      <!-- No button wrapper -->
-      <div class="no-btn-wrapper">
-        <button class="no-btn" id="noBtn">No (ኣይ አደለሁም)</button>
+  <main class="card" id="mainCard">
+    <div class="intro-container">
+      <div class="hero-greeting">E ብርቅርቅታ ✨</div>
+
+      <!-- Question is initially blank -->
+      <div class="intro-line" id="mainQuestion"></div>
+    </div>
+
+    <div class="interaction-zone">
+      <div class="button-stack" id="btnStack">
+
+        <!-- No appears first -->
+        <div class="top-slot" id="topSlot">
+          <button type="button" class="btn btn-no btn-reveal" id="noBtn">
+            No (አይ አልፈልግም)
+          </button>
+        </div>
+
+        <!-- Yes appears second -->
+        <button type="button" class="btn btn-yes btn-reveal" id="yesBtn">
+          Yes (አዎ እፈልጋለሁ)
+        </button>
+
       </div>
-      
-      <!-- Arrow container (appears BELOW No button, above Yes button, only when state = 3) -->
-      <div id="arrowDownWrapper" style="display: none;" class="arrow-down-container">
-        <div class="big-down-arrow">👇 👇 👇</div>
-      </div>
-      
-      <!-- Yes button wrapper -->
-      <div class="yes-btn-wrapper">
-        <button class="yes-btn" id="yesBtn">Yes (አዎ ነኝ)</button>
-      </div>
+    </div>
+  </main>
+
+  <div class="timed-overlay" id="timedOverlay" role="dialog" aria-modal="true" aria-live="assertive">
+    <div class="overlay-message-box" id="overlayMessage">
+      እርግጠኛ ነሽ ብርቅርቅታ😶
+    </div>
+
+    <div class="timer-badge">
+      <span class="timer-hourglass">⏳</span>
+      <span><span id="countdown">3</span>s</span>
+    </div>
+
+    <div class="progress-bar-track" aria-hidden="true">
+      <div class="progress-bar-fill" id="progressBarFill"></div>
     </div>
   </div>
 
-  <div class="message-area" id="messageBox">
-    <span>✨</span>  tap and see  <span>🌸</span>
-  </div>
-</div>
+  <div class="celebrate-overlay" id="celebrateOverlay" role="dialog" aria-modal="true">
+    <div class="floating-particles" id="floatingParticles" aria-hidden="true"></div>
 
-<!-- Full-screen celebration overlay -->
-<div id="celebrateOverlay" class="fullscreen-celebrate">
-  <div class="celebrate-content">
-    <div class="celebrate-text">
-      good girl miste 😘 lol😁
+    <div class="celebrate-card">
+      <div class="celebrate-message">
+        good girl ብርቅርቅታ lol 😊
+      </div>
+
+      <button type="button" class="btn btn-no" id="resetBtn" style="margin-top: 1.75rem;">
+        Start Over ↺
+      </button>
     </div>
   </div>
-</div>
 
-<script>
-  // ---------- STATE MACHINE for NO button (exact labels + emojis) ----------
-  // state0: initial "No (ኣይ አደለሁም)"
-  // state1: "እርግጠኛ ነሽ mar😶"
-  // state2: "ere yidebiral lol"
-  // state3: "be a good girl and እዚጋ ንኪ🙃"   → downward arrow appears BELOW No button
-  // state4: "እንደውም መንካት አይቻልም እዚጋ😡"
-  // state5: "መንካት አይቻልም😎"   → from here, each press grows YES & eventually hides NO
-  let noState = 0;
+  <script>
+    (function () {
 
-  // flag for arrow visibility (downward arrow)
-  let arrowVisible = false;
-  const arrowWrapper = document.getElementById('arrowDownWrapper');
+      const QUESTIONS = [
+        "Would you like to be my girlfriend? 🥺💕",
+        "Let me ask you again... will you be my girlfriend? 🙈",
+        "Seriously though, let's make it official! Be my girlfriend? 💕",
+        "Okay, last time asking: Will you be my girlfriend? 🌸"
+      ];
 
-  // growth tracker for YES button (only increments when noState === 5)
-  let yesGrowthClicks = 0;
-  const GROWTH_THRESHOLD_HIDE_NO = 5;   // after 5 growth clicks, No button vanishes
+      const TIMED_OVERLAY_MESSAGES = [
+        "እርግጠኛ ነሽ ብርቅርቅታ😶",
+        "ere yidebiral lol",
+        "Anchi denez 😂"
+      ];
 
-  // DOM elements
-  const noBtn = document.getElementById('noBtn');
-  const yesBtn = document.getElementById('yesBtn');
-  const messageBox = document.getElementById('messageBox');
-  const interactionZone = document.getElementById('interactionZone');
-  const celebrateOverlay = document.getElementById('celebrateOverlay');
+      const COUNTDOWN_DURATION_SEC = 3;
+      const MAX_YES_SCALE = 1.65;
 
-  // helper: show full-screen celebration with beautiful animation, auto-hide after 2.8s
-  function showFullScreenCelebration() {
-    // remove any existing active class to reset animation
-    celebrateOverlay.classList.remove('active');
-    // force reflow to restart animation
-    void celebrateOverlay.offsetWidth;
-    celebrateOverlay.classList.add('active');
-    
-    // auto-hide after 2.8 seconds
-    setTimeout(() => {
-      celebrateOverlay.classList.remove('active');
-    }, 2800);
-  }
+      // Timing for the elegant reveal sequence
+      const QUESTION_DELAY = 250;
+      const NO_BUTTON_DELAY = 1450;
+      const YES_BUTTON_DELAY = 2150;
 
-  // helper: show/hide downward arrow (pointing to Yes button, placed below No)
-  function updateArrowDisplay() {
-    if (noState === 3) {
-      arrowVisible = true;
-      arrowWrapper.style.display = 'flex';
-    } else {
-      arrowVisible = false;
-      arrowWrapper.style.display = 'none';
-    }
-  }
+      let noClickCount = 0;
+      let questionIndex = 0;
+      let yesScale = 1;
+      let isTimedOverlayActive = false;
+      let countdownTimerId = null;
+      let revealTimers = [];
 
-  // update NO button text based on state
-  function updateNoButtonUI() {
-    switch(noState) {
-      case 0:
-        noBtn.textContent = "No (ኣይ አደለሁም)";
-        break;
-      case 1:
-        noBtn.textContent = "እርግጠኛ ነሽ mar😶";
-        break;
-      case 2:
-        noBtn.textContent = "ere yidebiral lol";
-        break;
-      case 3:
-        noBtn.textContent = "be a good girl and እዚጋ ንኪ🙃";
-        break;
-      case 4:
-        noBtn.textContent = "እንደውም መንካት አይቻልም እዚጋ😡";
-        break;
-      case 5:
-        noBtn.textContent = "መንካት አይቻልም😎";
-        break;
-      default: noBtn.textContent = "No (ኣይ አደለሁም)";
-    }
-    updateArrowDisplay();
-  }
+      const topSlot = document.getElementById('topSlot');
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const mainQuestion = document.getElementById('mainQuestion');
+      const timedOverlay = document.getElementById('timedOverlay');
+      const overlayMessage = document.getElementById('overlayMessage');
+      const countdownEl = document.getElementById('countdown');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const celebrateOverlay = document.getElementById('celebrateOverlay');
+      const floatingParticles = document.getElementById('floatingParticles');
+      const resetBtn = document.getElementById('resetBtn');
 
-  // grow YES button (size, padding, and eventually hide NO)
-  function growYesButton() {
-    yesGrowthClicks++;
-    let newFontSize = 1.25 + (yesGrowthClicks * 0.28);
-    newFontSize = Math.min(newFontSize, 4.2);
-    yesBtn.style.fontSize = `${newFontSize}rem`;
-    yesBtn.style.padding = `0.85rem ${1.6 + yesGrowthClicks * 0.22}rem`;
-    yesBtn.style.fontWeight = yesGrowthClicks >= 3 ? '650' : '560';
-    yesBtn.style.transition = "all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1)";
+      function triggerAnimation(element, className) {
+        element.classList.remove(className);
+        void element.offsetWidth;
+        element.classList.add(className);
+      }
 
-    if (yesGrowthClicks >= GROWTH_THRESHOLD_HIDE_NO) {
-      if (noBtn && !noBtn.classList.contains('no-btn-hidden')) {
-        noBtn.classList.add('no-btn-hidden');
-        if (arrowVisible) {
-          arrowWrapper.style.display = 'none';
-          arrowVisible = false;
+      // Cancel pending reveals to prevent overlapping animations
+      function clearRevealTimers() {
+        revealTimers.forEach(timer => clearTimeout(timer));
+        revealTimers = [];
+      }
+
+      // Hide the question and both options
+      function hideProposal() {
+        clearRevealTimers();
+
+        mainQuestion.classList.remove('is-visible');
+        noBtn.classList.remove('is-visible');
+        yesBtn.classList.remove('is-visible');
+      }
+
+      // The complete reveal sequence:
+      // Blank -> Question -> No -> Yes
+      function revealProposal(question) {
+        hideProposal();
+
+        mainQuestion.textContent = question;
+
+        const firstFrame = requestAnimationFrame(() => {
+          mainQuestion.classList.add('is-visible');
+        });
+
+        revealTimers.push(setTimeout(() => {
+          noBtn.classList.add('is-visible');
+        }, NO_BUTTON_DELAY));
+
+        revealTimers.push(setTimeout(() => {
+          yesBtn.classList.add('is-visible');
+        }, YES_BUTTON_DELAY));
+      }
+
+      function updateQuestion(nextIndex) {
+        if (noClickCount >= 4) {
+          questionIndex = QUESTIONS.length - 1;
+        } else {
+          questionIndex = Math.min(nextIndex, QUESTIONS.length - 1);
+        }
+
+        revealProposal(QUESTIONS[questionIndex]);
+      }
+
+      function clearExtensionBubble() {
+        const existingExtension = topSlot.querySelector('.comic-extension');
+
+        if (existingExtension) {
+          existingExtension.remove();
         }
       }
-    }
-  }
 
-  // ---------- YES click: show full-screen celebration (no message in old area) ----------
-  function onYesClick() {
-    // trigger full-screen beautiful celebration
-    showFullScreenCelebration();
-    // optional: keep the original message area unchanged (just neutral)
-    // but to keep it clean, no extra text there
-    messageBox.innerHTML = `<span>✨</span>  you're wonderful  <span>🌸</span>`;
-    // playful bounce on yes button
-    yesBtn.style.transform = 'scale(0.96)';
-    setTimeout(() => {
-      if (yesBtn) yesBtn.style.transform = '';
-    }, 120);
-    // arrow state remains untouched
-  }
+      function renderExtensionBubble(clickNum) {
+        clearExtensionBubble();
 
-  // NO button: state machine + growth phase
-  function onNoClick() {
-    if (noBtn.classList.contains('no-btn-hidden')) return;
+        noBtn.style.display = '';
 
-    if (noState === 5) {
-      growYesButton();
-      return;
-    }
+        const bubble = document.createElement('div');
+        bubble.className = 'comic-extension';
 
-    if (noState < 5) {
-      noState++;
-      updateNoButtonUI();
-    }
-  }
+        if (clickNum === 4) {
+          const line = document.createElement('div');
+          line.textContent = 'be a good girl and እዚጋ ንኪ🙃';
 
-  // reveal buttons after intro animations finish (super slow)
-  function revealButtons() {
-    interactionZone.classList.add('visible');
-  }
+          const hands = document.createElement('span');
+          hands.className = 'downward-hands';
+          hands.textContent = '👇 👇 👇';
 
-  // intro total duration: line1 2.4s + line2 delay 1.8s then 2.4s = ~4.2s, plus a tiny buffer
-  const introTotalDuration = 4400;
-  setTimeout(revealButtons, introTotalDuration);
+          bubble.appendChild(line);
+          bubble.appendChild(hands);
 
-  // reset interactive state (without affecting intro overlay)
-  function initGame() {
-    noState = 0;
-    yesGrowthClicks = 0;
-    arrowVisible = false;
-    arrowWrapper.style.display = 'none';
-    updateNoButtonUI();
+        } else if (clickNum === 5) {
+          bubble.textContent = 'እንደውም መንካት አይቻልም እዚጋ😡';
 
-    yesBtn.style.fontSize = '';
-    yesBtn.style.padding = '';
-    yesBtn.style.fontWeight = '';
-    yesBtn.style.transform = '';
-    if (noBtn.classList.contains('no-btn-hidden')) noBtn.classList.remove('no-btn-hidden');
-    noBtn.style.display = '';
-    messageBox.innerHTML = `<span>✨</span>  tap and see  <span>🌸</span>`;
-    // ensure any leftover overlay is hidden
-    celebrateOverlay.classList.remove('active');
-  }
+        } else {
+          bubble.textContent = 'መንካት አይቻልም😎';
+        }
 
-  // event binding
-  noBtn.addEventListener('click', onNoClick);
-  yesBtn.addEventListener('click', onYesClick);
+        topSlot.appendChild(bubble);
+      }
 
-  initGame();
-</script>
+      function scaleYesButton() {
+        yesScale = Math.min(
+          Number((yesScale + 0.12).toFixed(2)),
+          MAX_YES_SCALE
+        );
+
+        yesBtn.style.transform = `scale(${yesScale})`;
+        yesBtn.classList.add('is-growing');
+      }
+
+      function startTimedOverlay(clickNum) {
+        if (countdownTimerId !== null) {
+          clearInterval(countdownTimerId);
+          countdownTimerId = null;
+        }
+
+        isTimedOverlayActive = true;
+
+        overlayMessage.textContent = TIMED_OVERLAY_MESSAGES[clickNum - 1];
+
+        triggerAnimation(overlayMessage, 'overlay-message-box');
+
+        progressBarFill.classList.remove('active-countdown');
+        void progressBarFill.offsetWidth;
+        progressBarFill.classList.add('active-countdown');
+
+        let remaining = COUNTDOWN_DURATION_SEC;
+
+        countdownEl.textContent = String(remaining);
+        timedOverlay.classList.add('active');
+
+        countdownTimerId = setInterval(() => {
+          remaining -= 1;
+
+          if (remaining > 0) {
+            countdownEl.textContent = String(remaining);
+
+          } else {
+            countdownEl.textContent = '0';
+
+            clearInterval(countdownTimerId);
+            countdownTimerId = null;
+
+            timedOverlay.classList.remove('active');
+            progressBarFill.classList.remove('active-countdown');
+
+            isTimedOverlayActive = false;
+
+            // New question starts blank and reveals everything again
+            updateQuestion(questionIndex + 1);
+          }
+
+        }, 1000);
+      }
+
+      function spawnFloatingParticles() {
+        floatingParticles.innerHTML = '';
+
+        const glyphs = ['💖', '✨', '💕', '🌸', '💘', '🎉'];
+
+        for (let i = 0; i < 24; i += 1) {
+          const el = document.createElement('span');
+
+          el.className = 'particle';
+          el.textContent = glyphs[i % glyphs.length];
+
+          el.style.left = `${(i * 4.1 + (i % 3) * 1.7) % 96}%`;
+
+          el.style.setProperty('--dur', `${3.2 + (i % 4) * 0.65}s`);
+          el.style.setProperty('--delay', `${(i % 6) * 0.25}s`);
+
+          el.style.setProperty(
+            '--sway',
+            `${(i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 8)}px`
+          );
+
+          el.style.setProperty(
+            '--rot',
+            `${(i % 2 === 0 ? 1 : -1) * (15 + (i % 3) * 10)}deg`
+          );
+
+          floatingParticles.appendChild(el);
+        }
+      }
+
+      noBtn.addEventListener('click', () => {
+        if (isTimedOverlayActive) return;
+
+        noClickCount += 1;
+
+        if (noClickCount <= 3) {
+          startTimedOverlay(noClickCount);
+
+        } else {
+          if (questionIndex !== QUESTIONS.length - 1) {
+            questionIndex = QUESTIONS.length - 1;
+            mainQuestion.textContent = QUESTIONS[questionIndex];
+          }
+
+          renderExtensionBubble(noClickCount);
+
+          if (noClickCount >= 6) {
+            scaleYesButton();
+          }
+        }
+      });
+
+      yesBtn.addEventListener('click', () => {
+        if (isTimedOverlayActive) return;
+
+        clearRevealTimers();
+        spawnFloatingParticles();
+
+        celebrateOverlay.classList.add('active');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (countdownTimerId !== null) {
+          clearInterval(countdownTimerId);
+          countdownTimerId = null;
+        }
+
+        clearRevealTimers();
+
+        noClickCount = 0;
+        questionIndex = 0;
+        yesScale = 1;
+        isTimedOverlayActive = false;
+
+        clearExtensionBubble();
+
+        noBtn.style.display = '';
+
+        mainQuestion.textContent = '';
+
+        noBtn.style.transform = '';
+        yesBtn.style.transform = '';
+
+        noBtn.classList.remove('is-visible');
+        yesBtn.classList.remove('is-visible');
+        mainQuestion.classList.remove('is-visible');
+
+        yesBtn.classList.remove('is-growing');
+
+        progressBarFill.classList.remove('active-countdown');
+
+        timedOverlay.classList.remove('active');
+        celebrateOverlay.classList.remove('active');
+
+        floatingParticles.innerHTML = '';
+
+        // Restart with the same elegant reveal sequence
+        revealProposal(QUESTIONS[0]);
+      });
+
+      // Initial page entrance
+      revealProposal(QUESTIONS[0]);
+
+    })();
+  </script>
+
 </body>
 </html>
